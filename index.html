@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hazard 7007">
+<meta name="theme-color" content="#0b0b0d">
+<title>Hazard 7007</title>
+<style>
+:root{--bg:#0c0c0e;--card:#17181b;--card2:#212226;--line:#34363c;--text:#eceef2;--dim:#9a9fa8;--ink:#ece7d3;--red:#ff3b30;color-scheme:dark}
+*{box-sizing:border-box;border-radius:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:560px;min-height:100dvh;margin:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.disp{background:#111215;border:1px solid var(--line);padding:10px 12px}
+.row{display:flex;align-items:center;gap:12px}
+.ro{flex:1;min-width:0}
+.ro b{display:block;font-size:19px;letter-spacing:.04em}
+.ro span{display:block;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hz{font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px;min-width:72px;text-align:right}
+.ico{width:44px;height:44px;flex:none;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.ico[aria-pressed=true]{color:#111;background:var(--ink);border-color:var(--ink)}
+#trace{display:block;width:100%;height:54px;margin:8px 0 4px}
+.vol{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px}
+.disp .vol>span{width:76px}
+.vol input{flex:1;min-width:0}
+.vol b{width:48px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:32px;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-11px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:14px;height:26px;border:0;border-radius:0;background:var(--ink)}
+svg.panel{display:block;width:100%;touch-action:none}
+.gt{fill:var(--ink);font-weight:600;font-family:Montserrat,"Century Gothic","Avenir Next",Futura,"Segoe UI",Arial,sans-serif}
+.gl{fill:none;stroke:var(--ink);stroke-width:2}
+.knob{cursor:grab}.rot{transition:transform .12s}
+.key{cursor:pointer}.key .cap{transition:transform .05s}.key.down .cap{transform:translateY(3px);filter:brightness(.82)}
+.dot{fill:var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.modes button,.seg button,.pas button{border:1px solid var(--line);background:var(--card);min-height:44px;padding:4px 1px;font-size:12px;font-weight:600}
+.modes .on,.seg .on,.pas .on{background:var(--ink);border-color:var(--ink);color:#111}
+.pas{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;align-items:center}
+.pas span{color:var(--dim);font-size:12px;padding-right:6px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{min-height:84px;border:1px solid #a39b84;background:#e6e0cd;color:#17161a;touch-action:none;box-shadow:0 5px 0 #8a826a}
+.big b{display:block;font-size:22px;letter-spacing:.06em}.big small{color:#4d483b}
+.big.down{transform:translateY(4px);box-shadow:0 1px 0 #8a826a;background:#c9c2ab}
+.ptt{min-height:56px;border:1px solid var(--line);background:var(--card2);touch-action:none}
+.ptt small{color:var(--dim);margin-left:8px}.ptt.down{background:#5c1a16;border-color:var(--red)}
+.low{display:grid;grid-template-columns:1fr 104px;gap:8px}
+.wolf{border:1px solid var(--line);background:var(--card);font-weight:700;letter-spacing:.06em}
+.wolf[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#111}
+.boot{position:fixed;inset:0;z-index:5;background:#0c0c0ef2;display:grid;place-items:center;text-align:center;padding:24px}
+.boot h1{color:var(--ink);letter-spacing:.12em;margin:0 0 8px;font-size:26px}
+.boot p{color:var(--dim);margin:0 0 20px;max-width:340px}
+.boot button{width:100%;min-height:64px;border:0;background:var(--ink);color:#111;font-weight:800;font-size:20px;letter-spacing:.08em}
+dialog{border:1px solid var(--line);background:#111215;color:var(--text);width:min(520px,calc(100vw - 20px));max-height:88dvh;padding:16px;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0;flex:1;font-size:20px}
+.set{border-top:1px solid var(--line);padding:12px 0}
+.set>span{display:block;margin-bottom:6px;font-weight:600}
+.set p{margin:6px 0 0;color:var(--dim);font-size:13px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.chk{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.chk input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border:1px solid var(--dim);background:var(--card)}
+.chk input:checked{background:var(--ink);box-shadow:inset 0 0 0 4px var(--card)}
+input[type=file]{max-width:100%}
+::file-selector-button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:0;background:var(--card2);min-height:40px;padding:0 12px;margin-right:10px}
+kbd{background:var(--card2);border:1px solid var(--line);padding:0 5px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="disp">
+    <div class="row">
+      <button class="ico" id="pwr" aria-pressed="false" aria-label="Power"><svg viewBox="0 0 24 24"><path d="M12 3v8M7.1 6.2a7.5 7.5 0 1 0 9.8 0"/></svg></button>
+      <div class="ro"><b id="roMode"></b><span id="roSub" aria-live="polite"></span></div>
+      <span class="hz" id="roHz"></span>
+      <button class="ico" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    </div>
+    <canvas id="trace" aria-hidden="true"></canvas>
+    <label class="vol"><span data-t="volume"></span><input type="range" id="vol" min="0" max="100"><b id="volVal"></b></label>
+    <label class="vol"><span data-t="dist"></span><input type="range" id="dist" min="0" max="100"><b id="distVal"></b></label>
+    <label class="vol"><span data-t="echo"></span><input type="range" id="echo" min="0" max="100"><b id="echoVal"></b></label>
+  </header>
+
+  <svg class="panel" id="panel" viewBox="0 0 580 374" role="group" aria-label="Premier Hazard 7007">
+    <defs>
+      <linearGradient id="gB" x2="0" y2="1"><stop stop-color="#2b2b2e"/><stop offset=".06" stop-color="#1d1d20"/><stop offset="1" stop-color="#141416"/></linearGradient>
+      <linearGradient id="gK" x2="1" y2="1"><stop stop-color="#34353a"/><stop offset=".5" stop-color="#17181a"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+      <linearGradient id="gC" x2="0" y2="1"><stop stop-color="#f4f0e3"/><stop offset="1" stop-color="#cfc8b3"/></linearGradient>
+    </defs>
+    <g transform="translate(61 8) scale(1.22)">
+      <path d="M-46 92H0V146H-46ZM-46 170H0V224H-46ZM375 92H421V146H375ZM375 170H421V224H375Z" fill="#29292d" stroke="#000"/>
+      <rect width="375" height="292" fill="url(#gB)" stroke="#000" stroke-width="2"/>
+      <path class="gl" d="M8 26H347V202H288V268H277V202H194V268H110V173H8Z"/>
+      <circle class="dot" cx="37" cy="115" r="4"/><text class="gt" x="57" y="142" text-anchor="middle" font-size="14">OFF/VOL</text>
+      <g id="marks"></g>
+      <g id="volKnob" class="knob" transform="translate(71 67)"><circle r="44" fill="#050506"/><circle r="40.5" fill="none" stroke="#2c2d31" stroke-width="6" stroke-dasharray="2.4 2.4"/><g class="rot" id="volRot"><circle r="36" fill="url(#gK)"/><path d="M0 -35V35" stroke="#000" stroke-width="3"/><path d="M2.2 -34V34" stroke="#4a4b50" stroke-width="1"/><rect x="-3.5" y="-33" width="7" height="7" fill="#f6f4ec"/></g></g>
+      <g id="modeKnob" class="knob" transform="translate(269 80)"><circle r="59" fill="#050506"/><circle r="55.5" fill="none" stroke="#2c2d31" stroke-width="6" stroke-dasharray="3 3"/><g class="rot" id="modeRot"><circle r="51" fill="url(#gK)"/><path d="M0 -50V50" stroke="#000" stroke-width="3"/><path d="M2.2 -49V49" stroke="#4a4b50" stroke-width="1"/><rect x="-3.5" y="-48" width="7" height="7" fill="#f6f4ec"/></g></g>
+      <rect class="gl" x="116" y="158" width="73" height="37" stroke-width="1.6"/>
+      <g class="gt" text-anchor="middle"><text x="152.5" y="174" font-size="13.5">PREMIER</text><text x="152.5" y="190" font-size="13.5">HAZARD</text><text x="152" y="246" font-size="18">7007</text></g>
+      <g transform="translate(13 188)"><rect width="84" height="84" fill="#070708" stroke="#2f2f33" stroke-width="2"/><path d="M13 13H71V60H58V72H26V60H13Z" fill="#000" stroke="#232327" stroke-width="1.5"/><path d="M26 15V32M34.5 15V32M43 15V32M51.5 15V32M60 15V32" stroke="#b08d3c" stroke-width="2"/></g>
+      <g id="keyMan" class="key"><rect x="205" y="180" width="72" height="106" fill="transparent"/><text class="gt" x="236" y="192" text-anchor="middle" font-size="14">MAN</text><rect x="212" y="213" width="54" height="56" fill="#050505" stroke="#2b2b2f"/><g class="cap"><rect x="217" y="217" width="44" height="46" fill="url(#gC)"/><path d="M217 263V217H261" fill="none" stroke="#fffdf4" stroke-width="1.5"/></g></g>
+      <g id="keyHorn" class="key"><rect x="291" y="180" width="62" height="106" fill="transparent"/><text class="gt" x="318" y="192" text-anchor="middle" font-size="14">HORN</text><rect x="298" y="213" width="54" height="56" fill="#050505" stroke="#2b2b2f"/><g class="cap"><rect x="303" y="217" width="44" height="46" fill="url(#gC)"/><path d="M303 263V217H347" fill="none" stroke="#fffdf4" stroke-width="1.5"/></g></g>
+    </g>
+  </svg>
+
+  <div class="modes" id="modes" role="radiogroup" aria-label="Mode"></div>
+  <div class="pas" id="pas" role="radiogroup"><span data-t="paSound"></span></div>
+  <div class="keys">
+    <button class="big" id="bigMan"><b>MAN</b><small id="manCap"></small></button>
+    <button class="big" id="bigHorn"><b>HORN</b><small id="hornCap"></small></button>
+  </div>
+  <div class="low">
+    <button class="ptt" id="ptt"><b>PTT</b><small id="pttCap"></small></button>
+    <button class="wolf" id="wolf" aria-pressed="false" data-t="wolfBtn"></button>
+  </div>
+</main>
+
+<div class="boot" id="boot"><div><h1>HAZARD 7007</h1><p id="bootText" data-t="boot"></p><button id="bootBtn" data-t="on"></button></div></div>
+
+<dialog id="settings">
+  <div class="row"><h2 data-t="settings"></h2><button class="ico" id="closeSet" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="segs"></div>
+  <div class="set"><span data-t="mic"></span>
+    <label class="vol"><span data-t="micGain"></span><input type="range" id="micDb" min="0" max="36"><b id="micDbVal"></b></label>
+    <p data-t="micNote"></p></div>
+  <div class="set"><span data-t="radio"></span><input type="file" id="radioFile" accept="audio/*"><p id="radioInfo"></p></div>
+  <div class="set">
+    <label class="chk"><span data-t="wake"></span><input type="checkbox" id="optWake"></label>
+    <label class="chk"><span data-t="haptic"></span><input type="checkbox" id="optHaptic"></label>
+    <label class="chk"><span data-t="clicks"></span><input type="checkbox" id="optClicks"></label>
+  </div>
+  <div class="set"><span data-t="keys"></span><p><kbd>1</kbd>–<kbd>6</kbd> <i data-t="kMode"></i> · <kbd>X</kbd> MAN · <kbd>C</kbd> HORN · <kbd>V</kbd> PTT · <kbd>W</kbd> <i data-t="wolfBtn"></i> · <kbd>P</kbd> <i data-t="kPower"></i> · <kbd>Esc</kbd> STANDBY · <kbd>↑</kbd><kbd>↓</kbd> <i data-t="volume"></i></p></div>
+</dialog>
+
+<script id="dsp">
+// Siren generator. The same code runs in the AudioWorklet, in the fallback, and in tests.
+// Source signal: band-limited 50% square wave. Frequencies in Hz, times in seconds.
+(function (root) {
+  'use strict';
+  // Premier Hazard catalogue (500-1800 Hz; 11, 178, 650 cycles/min), refined by measuring recordings of real units
+  const TONES = {
+    wail: { lo: 500, hi: 1800, up: 2.64, down: 2.64 },
+    yelp: { lo: 500, hi: 1800, up: 0.1675, down: 0.1675 },
+    phaser: { lo: 500, hi: 1800, up: 0.046, down: 0.046 },
+    hilo: { lo: 671, hi: 1101, half: 0.53 },
+    horn: { lo: 500, hi: 1950, up: 0.01097, down: 0.00731 },
+    trill: { lo: 430, hi: 1800, up: 0.0153, down: 0.0358 }, // "cut-off" at the top of PA sound 1
+  };
+  // The four sounds of MAN on PA. exp: pitch multiplies, lin: Hz per second. keep: a new press goes on from the current pitch
+  const PA = [
+    { id: 'cut', start: 230, exp: 6.35, top: 1480, trill: true, fallExp: 1.1, end: 230, keep: true, beep: 800 },
+    { id: 'yelp', beep: 600 },
+    { id: 'hold', start: 800, lin: 7500, top: 1597, fallLin: 490, end: 700, beep: 700 },
+    { id: 'slow', start: 845, exp: 0.9, top: 1597, fallLin: 330, end: 660, beep: 500 },
+  ];
+  const BEEP = { on: 0.15, every: 0.28, n: 2, duty: 0.2 }; // "sound changed" signal
+  // edge smoothing for a step at phase 0
+  const blep = (p, d) => { if (p < d) { const x = p / d; return 2 * x - x * x - 1; } if (p > 1 - d) { const x = (p - 1) / d; return x * x + 2 * x + 1; } return 0; };
+  // howl: time, pitch, level (dB)
+  const WOLF = [[0, 375, -50], [.1, 412, -17], [.2, 400, -10], [.28, 424, -9], [.34, 441, -15], [.42, 480, -23], [.5, 560, -29], [.54, 588, -12], [.7, 613, -14], [1, 621, -14], [1.3, 613, -17], [1.5, 630, -25], [1.7, 613, -22], [1.9, 621, -22], [2.05, 604, -25], [2.2, 588, -31], [2.4, 588, -38], [2.65, 558, -60]];
+
+  class HazardDSP {
+    constructor(sr) {
+      this.sr = sr;
+      this.s = { power: false, tone: null, man: false, pa: 0, held: false, horn: false, mute: false };
+      this.reset(); this.amp = 0; this.osc = 0; this.f = 0; this.bPh = 0;
+      this.kA = 1 - Math.exp(-1 / (0.0015 * sr));
+    }
+    reset() {
+      this.t = { wail: 2.64, yelp: 0.1675, phaser: 0, hilo: 0, horn: 0, trill: 0 }; // sweep positions, WAIL starts from the top
+      this.mf = 0; this.trill = false; this.was = false; this.wolf = -1; this.bt = -1;
+    }
+    message(m) {
+      if (m.state) {
+        const pa = this.s.pa;
+        if (m.state.horn && !this.s.horn) this.t.horn = 0;
+        Object.assign(this.s, m.state);
+        if (!this.s.power) this.reset();
+        if (!this.s.man || this.s.pa !== pa) { this.mf = 0; this.trill = false; this.was = false; }
+      }
+      if (m.beep) { this.bt = 0; this.bf = m.beep; this.bPh = 0; }
+      if (m.wolf) this.wolf = 0;
+    }
+    // a tone that is not sounding keeps its place, so WAIL resumes where HORN or YELP interrupted it
+    sweep(name) {
+      const p = TONES[name], per = name === 'hilo' ? p.half * 2 : p.up + p.down;
+      let t = this.t[name] + 1 / this.sr;
+      if (t >= per) t %= per;
+      this.t[name] = t;
+      if (name === 'hilo') return t < p.half ? p.lo : p.hi;
+      return p.lo + (p.hi - p.lo) * (t < p.up ? t / p.up : 1 - (t - p.up) / p.down);
+    }
+    // MAN on PA
+    manual() {
+      const q = PA[this.s.pa], dt = 1 / this.sr;
+      if (q.id === 'yelp') { const f = this.sweep('yelp'); return this.s.held ? f : 0; } // runs on silently between presses
+      if (this.s.held) {
+        if (!this.was) { this.was = true; if (!q.keep || this.mf < q.start) this.mf = q.start; }
+        if (this.trill) return this.sweep('trill');
+        this.mf = Math.min(q.top, q.exp ? this.mf * (1 + q.exp * dt) : this.mf + q.lin * dt);
+        if (q.trill && this.mf >= q.top) { this.trill = true; this.t.trill = TONES.trill.up; }
+        return this.mf;
+      }
+      this.was = false; this.trill = false;
+      if (this.mf) this.mf = q.fallExp ? this.mf * (1 - q.fallExp * dt) : this.mf - q.fallLin * dt;
+      if (this.mf < q.end) this.mf = 0;
+      return this.mf;
+    }
+    beep() {
+      const t = this.bt / this.sr, k = Math.floor(t / BEEP.every), u = t - k * BEEP.every; this.bt++;
+      if (k >= BEEP.n) { this.bt = -1; return 0; }
+      const d = this.bf / this.sr, p = this.bPh = (this.bPh + d) % 1;
+      const g = u < BEEP.on ? Math.min(1, u / 0.002, (BEEP.on - u) / 0.002) : 0;
+      return g * 0.5 * ((p < BEEP.duty ? 1 : -1) + blep(p, d) - blep((p + 1 - BEEP.duty) % 1, d) + 1 - 2 * BEEP.duty);
+    }
+    howl() {
+      const t = this.wolf / this.sr; this.wolf++;
+      let i = 1; while (i < WOLF.length && WOLF[i][0] < t) i++;
+      if (i >= WOLF.length) { this.wolf = -1; return 0; }
+      const a = WOLF[i - 1], b = WOLF[i], u = (t - a[0]) / (b[0] - a[0]);
+      const f = a[1] + (b[1] - a[1]) * u + 4 * Math.sin(t * 34), g = Math.pow(10, (a[2] + (b[2] - a[2]) * u + 6) / 20);
+      this.wp = ((this.wp || 0) + f / this.sr) % 1;
+      const x = this.wp * 2 * Math.PI;
+      return g * (Math.sin(x) + 0.3 * Math.sin(2 * x) + 0.1 * Math.sin(3 * x));
+    }
+    render(out) {
+      const s = this.s, sr = this.sr;
+      for (let i = 0; i < out.length; i++) {
+        let f = 0;
+        if (s.power && !s.mute) {
+          if (s.horn) f = this.sweep('horn');
+          else if (s.tone) f = this.sweep(s.tone);
+          else if (s.man) f = this.manual();
+        }
+        if (f > 0) this.f = f;
+        this.amp += ((f > 0 ? 1 : 0) - this.amp) * this.kA;
+        let y = 0;
+        if (this.amp > 1e-5) {
+          const d = this.f / sr;
+          let p = this.osc + d; if (p >= 1) p -= 1; this.osc = p;
+          y = (p < 0.5 ? 1 : -1) + blep(p, d) - blep((p + 0.5) % 1, d);
+          y *= this.amp * 0.5;
+        }
+        if (this.wolf >= 0) { const w = this.howl(); if (s.power && !s.mute) y += w; }
+        if (this.bt >= 0) { const b = this.beep(); if (s.power && !s.mute) y += b; }
+        out[i] = y;
+      }
+      return this.amp > 0.05 ? this.f : 0;
+    }
+  }
+  root.HazardDSP = HazardDSP; root.HAZARD_PA = PA;
+  if (typeof registerProcessor === 'function') {
+    registerProcessor('hazard', class extends AudioWorkletProcessor {
+      constructor() { super(); this.d = new HazardDSP(sampleRate); this.q = []; this.port.onmessage = (e) => this.d.message(e.data); }
+      process(_, o) {
+        this.q.push(this.d.render(o[0][0]));
+        if (this.q.length >= 12) { this.port.postMessage(this.q); this.q = []; }
+        return true;
+      }
+    });
+  }
+})(globalThis);
+</script>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+// ---------------------------------------------------------------- text
+const TXT = {
+  en: { volume: 'Volume', hornCap: 'hold', hornRadio: 'double tap: next PA sound', paSound: 'PA sound', cut: 'CUT-OFF', holdS: 'HOLD', slow: 'SLOW', boot: 'Siren control panel. Press the button to switch on the sound.', on: 'SWITCH ON', settings: 'Settings', mic: 'Microphone (PTT)', micGain: 'Gain', micNote: 'If it squeals, lower the gain or move away from the speaker.', radio: 'RADIO audio file', wake: 'Keep screen on', haptic: 'Vibration', clicks: 'Switch clicks', keys: 'Keyboard', kMode: 'mode', kPower: 'power',
+    off: 'OFF', offSub: 'press ⏻ or tap OFF/VOL', quiet: 'silent', paSub: 'hold MAN, or PTT to speak', noFile: 'double-tap HORN to change the PA sound', live: 'ON AIR', liveSub: 'speak, the siren is muted', manual: 'WAIL while held', wolf: 'Wolf', to: 'switch to', micAsk: 'tap to enable the microphone', micReady: 'hold and speak', micFail: 'no access to the microphone', needOn: 'switch the panel on first', paused: 'The system paused the sound. Press to bring it back.', badFile: 'cannot read this file, try MP3, M4A or WAV', fail: 'Sound did not start: ', none: 'none selected', sounds: 'runs by itself',
+    speaker: 'Speaker', horn: 'Horn', street: 'Street', video: 'Phone video', direct: 'Direct', spNote: 'Use Direct when the phone is wired to a real horn speaker.', wolfBtn: 'WOLF', wolfOn: 'MAN on STANDBY or RADIO', wolfOff: 'Wolf off', dist: 'Distortion', echo: 'Echo', lang: 'Language' },
+  ru: { volume: 'Громкость', hornCap: 'держи', hornRadio: 'дважды: другой звук PA', paSound: 'Звук PA', cut: 'ОТСЕЧКА', holdS: 'ПОЛКА', slow: 'ПЛАВНЫЙ', boot: 'Пульт СГУ. Нажми кнопку, чтобы включить звук.', on: 'ВКЛЮЧИТЬ', settings: 'Настройки', mic: 'Микрофон (PTT)', micGain: 'Усиление', micNote: 'Если свистит, убавь усиление или отойди от колонки.', radio: 'Аудиофайл для RADIO', wake: 'Не гасить экран', haptic: 'Вибрация', clicks: 'Щелчки переключателей', keys: 'Клавиатура', kMode: 'режим', kPower: 'питание',
+    off: 'ВЫКЛ', offSub: 'нажми ⏻ или OFF/VOL', quiet: 'тишина', paSub: 'держи MAN или PTT', noFile: 'дважды нажми HORN: другой звук PA', live: 'ЭФИР', liveSub: 'говори, сирена заглушена', manual: 'WAIL, пока держишь', wolf: 'Волк', to: 'сменить на', micAsk: 'нажми, чтобы включить микрофон', micReady: 'держи и говори', micFail: 'нет доступа к микрофону', needOn: 'сначала включи пульт', paused: 'Система остановила звук. Нажми, чтобы вернуть.', badFile: 'файл не читается, попробуй MP3, M4A или WAV', fail: 'Звук не запустился: ', none: 'не выбран', sounds: 'воет сама',
+    speaker: 'Динамик', horn: 'Рупор', street: 'Улица', video: 'Видео с телефона', direct: 'Прямой', spNote: '«Прямой» нужен, если телефон подключён к настоящему рупору.', wolfBtn: 'ВОЛК', wolfOn: 'MAN на STANDBY или RADIO', wolfOff: 'Волк выключен', dist: 'Искажение', echo: 'Эхо', lang: 'Язык' },
+};
+const DEF = { mode: 3, volume: 0.8, pa: 0, speaker: 'horn', dist: 0.5, echo: 0.1, wolf: false, micDb: 18, wake: true, haptic: true, clicks: true, lang: (navigator.language || '').startsWith('ru') ? 'ru' : 'en' };
+let cfg = { ...DEF };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem('hazard7007') || '{}')); } catch { /* defaults */ }
+if (cfg.manB === 'wolf') cfg.wolf = true;
+for (const k of ['unit', 'manS', 'hiloM', 'manB', 'fx']) delete cfg[k]; // settings of an older version
+const save = () => { try { localStorage.setItem('hazard7007', JSON.stringify(cfg)); } catch { /* private mode */ } };
+const t = (k) => TXT[cfg.lang][k] || k;
+
+// ---------------------------------------------------------------- speaker model
+// EQ follows the horn response derived from the harmonics of the clean recording.
+const SPEAKERS = {
+  direct: { gain: 1.5, eq: [] },
+  horn: { gain: 0.95, eq: [['highpass', 380, 0.8], ['peaking', 2050, 1.6, 7], ['peaking', 1500, 3, -3], ['highshelf', 2900, 0, -8], ['lowpass', 6500, 0.6]] },
+  street: { gain: 0.45, eq: [['highpass', 380, 0.8], ['peaking', 2050, 1.6, 5], ['highshelf', 2900, 0, -10], ['lowpass', 6000, 0.6]], echo: true },
+  video: { gain: 1.1, eq: [['highpass', 350, 0.7], ['highshelf', 1500, 0, -18], ['lowpass', 3200, 0.7]] },
+};
+function buildSpeaker(ctx, id) {
+  const p = SPEAKERS[id] || SPEAKERS.horn, input = ctx.createGain(), output = ctx.createGain();
+  input.gain.value = p.gain;
+  let n = input;
+  for (const [type, f, q, g] of p.eq) {
+    const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; if (g) b.gain.value = g;
+    n.connect(b); n = b;
+  }
+  if (p.eq.length) { // soft limit of the driver
+    const w = ctx.createWaveShaper(), c = new Float32Array(1025);
+    for (let i = 0; i < 1025; i++) c[i] = Math.tanh((i / 512 - 1) * 1.3) / Math.tanh(1.3);
+    w.curve = c; w.oversample = '4x'; n.connect(w); n = w;
+  }
+  n.connect(output);
+  if (p.echo) {
+    for (const [d, g] of [[0.031, 0.3], [0.067, 0.2], [0.118, 0.13]]) { const dl = ctx.createDelay(0.5), gg = ctx.createGain(); dl.delayTime.value = d; gg.gain.value = g; n.connect(dl).connect(gg).connect(output); }
+    const len = Math.round(ctx.sampleRate * 1.4), ir = ctx.createBuffer(1, len, ctx.sampleRate), d = ir.getChannelData(0); let lp = 0;
+    for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) - lp) * 0.35; d[i] = lp * Math.exp(-i / (ctx.sampleRate * 0.22)); }
+    const cv = ctx.createConvolver(), g = ctx.createGain(); cv.buffer = ir; g.gain.value = 0.28; n.connect(cv).connect(g).connect(output);
+  }
+  return { input, output };
+}
+
+// Overdriven horn speaker: uneven clipping that folds back on peaks, harsh upper mids, rough cone rattle. Then echo from the surroundings.
+// dist and echo run from 0 (untouched) to 1
+function buildFx(ctx) {
+  const sr = ctx.sampleRate, gain = () => ctx.createGain(), filter = (type, f, q) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
+  const input = gain(), shape = ctx.createWaveShaper(), dc = filter('highpass', 30, 0.7), bite = filter('peaking', 3000, 0.9), lp = filter('lowpass', 20000, 0.5), post = gain(), cone = gain(), rattle = gain(), room = ctx.createConvolver(), wet = gain(), output = gain();
+  const clip = (x) => { const over = Math.max(0, Math.abs(x) - 0.3) / 0.7; return (Math.tanh(5 * x + 0.8) - Math.tanh(0.8)) * (1 - 0.75 * over); };
+  const c = new Float32Array(4097); for (let i = 0; i < 4097; i++) c[i] = clip(i / 2048 - 1);
+  shape.curve = c; shape.oversample = '4x';
+  // the cone cannot move further than this: straight up to 1, then flattens out at 1.35
+  const stop = ctx.createWaveShaper(), stopIn = gain(), k = new Float32Array(4097);
+  for (let i = 0; i < 4097; i++) { const x = (i / 2048 - 1) * 4, m = Math.abs(x); k[i] = m < 1 ? x : Math.sign(x) * (1 + 0.35 * Math.tanh((m - 1) / 0.35)); }
+  stop.curve = k; stop.oversample = '2x'; stopIn.gain.value = 0.25;
+  // rattle: level shaken by slow noise, so a held tone sounds torn instead of clean
+  const nb = ctx.createBuffer(1, sr * 2, sr), nd = nb.getChannelData(0), noise = ctx.createBufferSource(), nl = filter('lowpass', 160, 0.7);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  noise.buffer = nb; noise.loop = true; noise.connect(nl).connect(rattle).connect(cone.gain); noise.start();
+  const n = Math.round(sr * 1.2), ir = ctx.createBuffer(2, n, sr);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir.getChannelData(ch); let y = 0;
+    for (let i = Math.round(sr * 0.012); i < n; i++) { const x = i / sr; y += ((Math.random() * 2 - 1) - y) * (0.15 + 0.5 * Math.exp(-x / 0.15)); d[i] = y * Math.exp(-x / 0.2); }
+    for (const [x, g] of [[0.019, 1], [0.043, 0.8], [0.087, 0.65], [0.171, 0.45]]) d[Math.round(sr * x * (ch ? 1.07 : 1))] += g * 4;
+  }
+  room.buffer = ir;
+  input.connect(shape).connect(dc).connect(bite).connect(lp).connect(post).connect(cone).connect(stopIn).connect(stop).connect(output); stop.connect(room).connect(wet).connect(output);
+  const set = (dist, echo, put = (p, v) => { p.value = v; }) => {
+    const g = 0.004 + 0.8 * Math.pow(dist, 1.5); let lo = 0, hi = 0;
+    for (let i = -50; i <= 50; i++) { const y = clip(g * i / 50); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+    put(input.gain, g); put(post.gain, 2 / (hi - lo) * (1 - 0.3 * dist)); put(bite.gain, 7 * dist); put(lp.frequency, Math.min(sr * 0.45, 20000 * Math.pow(0.4, dist)));
+    put(rattle.gain, 4 * dist * dist); put(wet.gain, 0.6 * echo);
+  };
+  return { input, output, set };
+}
+
+// ---------------------------------------------------------------- audio engine
+const audio = {
+  ctx: null, ready: null, send: () => {}, mic: null, radioBuf: null, radioSrc: null,
+  session(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* unsupported */ } },
+  // must run inside a tap or key press, otherwise iPhone stays silent
+  unlock() {
+    if (!this.ctx) {
+      this.session('playback');
+      const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+      this.bus = c.createGain(); this.vol = c.createGain(); this.vol.gain.value = this.curve(cfg.volume);
+      const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
+      this.fx = buildFx(c); this.fx.set(cfg.dist, cfg.echo); this.bus.connect(this.fx.input); this.fx.output.connect(this.vol).connect(lim).connect(c.destination);
+      this.radioGate = c.createGain(); this.radioGate.gain.value = 0; this.radioGate.connect(this.bus);
+      c.onstatechange = () => { if (c.state !== 'running' && !document.hidden && st.power) setTimeout(() => { if (c.state !== 'running' && !document.hidden) showBoot(); }, 400); };
+      // a silent looping track keeps sound alive when the iPhone mute switch is on
+      const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => [...s].forEach((ch, i) => b.setUint8(o + i, ch.charCodeAt(0)));
+      w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+      this.keep = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); this.keep.loop = true; this.keep.setAttribute('playsinline', '');
+    }
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (this.keep.paused) this.keep.play().catch(() => {});
+  },
+  start() {
+    this.unlock();
+    return this.ready || (this.ready = this.load().catch((e) => { this.ready = null; throw e; }));
+  },
+  async load() {
+    const c = this.ctx; let node = null;
+    if (c.audioWorklet) {
+      try {
+        await c.audioWorklet.addModule(URL.createObjectURL(new Blob([$('dsp').textContent], { type: 'text/javascript' })));
+        node = new AudioWorkletNode(c, 'hazard', { numberOfInputs: 0, outputChannelCount: [1] });
+        node.port.onmessage = (e) => pushTrace(e.data, 128 / c.sampleRate);
+        this.send = (m) => node.port.postMessage(m);
+      } catch { node = null; }
+    }
+    if (!node) {
+      const d = new HazardDSP(c.sampleRate), blk = new Float32Array(128);
+      node = c.createScriptProcessor(1024, 1, 1);
+      node.onaudioprocess = (e) => { const o = e.outputBuffer.getChannelData(0), q = []; for (let i = 0; i < o.length; i += 128) { q.push(d.render(blk)); o.set(blk, i); } pushTrace(q, 128 / c.sampleRate); };
+      this.send = (m) => d.message(m);
+    }
+    this.node = node; this.setSpeaker(cfg.speaker);
+  },
+  setSpeaker(id) {
+    if (!this.node) return;
+    this.node.disconnect(); if (this.sp) this.sp.output.disconnect();
+    this.sp = buildSpeaker(this.ctx, id); this.node.connect(this.sp.input); this.sp.output.connect(this.bus);
+  },
+  curve: (v) => Math.pow(v, 1.6),
+  ramp(p, v, s = 0.02) { const n = this.ctx.currentTime; p.cancelScheduledValues(n); p.setValueAtTime(p.value, n); p.linearRampToValueAtTime(v, n + s); },
+  setFx() { if (this.ctx) this.fx.set(cfg.dist, cfg.echo, (p, v) => this.ramp(p, v, 0.04)); },
+  setVolume(v) { if (this.ctx) this.ramp(this.vol.gain, this.curve(v), 0.04); },
+  click() {
+    if (!this.node || !cfg.clicks) return;
+    const c = this.ctx, n = Math.round(c.sampleRate * 0.02), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.002)) * 0.4;
+    const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start();
+  },
+  async enableMic() {
+    if (this.mic) return;
+    this.session('play-and-record');
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } catch (e) { this.session('playback'); throw e; }
+    const c = this.ctx, src = c.createMediaStreamSource(stream), hp = c.createBiquadFilter(), lp = c.createBiquadFilter(), cp = c.createDynamicsCompressor();
+    hp.type = 'highpass'; hp.frequency.value = 350; lp.type = 'lowpass'; lp.frequency.value = 4500;
+    cp.threshold.value = -18; cp.ratio.value = 12; cp.attack.value = 0.003; cp.release.value = 0.15;
+    this.micGain = c.createGain(); this.micGain.gain.value = Math.pow(10, cfg.micDb / 20);
+    this.micGate = c.createGain(); this.micGate.gain.value = 0;
+    src.connect(hp).connect(lp).connect(this.micGain).connect(cp).connect(this.micGate).connect(this.vol);
+    this.mic = stream;
+  },
+  radio(on) {
+    if (!this.ctx) return;
+    this.ramp(this.radioGate.gain, on ? 1 : 0, 0.05);
+    if (on && this.radioBuf && !this.radioSrc) { const s = this.radioSrc = this.ctx.createBufferSource(); s.buffer = this.radioBuf; s.loop = true; s.connect(this.radioGate); s.start(); }
+    if ((!on || !this.radioBuf) && this.radioSrc) { this.radioSrc.stop(this.ctx.currentTime + 0.06); this.radioSrc = null; }
+  },
+};
+
+// ---------------------------------------------------------------- panel logic
+const MODES = ['HI-LO', 'YELP', 'WAIL', 'STANDBY', 'PA', 'RADIO'], LABELS = ['HILO', 'YELP', 'WAIL', 'STANDBY', 'PA', 'RADIO'];
+const ANG = [-57, -82, -107, -132, -157, -183], MC = { x: 389.2, y: 105.6 }, VC = { x: 147.6, y: 89.7 };
+const [WAIL, STANDBY, PA, RADIO] = [2, 3, 4, 5], DOUBLE_TAP = 450;
+const paName = (i) => [t('cut'), 'YELP', t('holdS'), t('slow')][i];
+const NAME = { hilo: 'HI-LO', yelp: 'YELP', wail: 'WAIL', phaser: 'PHASER' };
+const st = { power: false, alt: false, hold: { man: new Set(), horn: new Set(), ptt: new Set() }, msg: '', tap: 0 };
+const held = (k) => st.hold[k].size > 0;
+const isSiren = () => cfg.mode <= WAIL;
+// MAN switches HI-LO and YELP to the fast trill and WAIL to YELP; the next press switches back
+const toneFor = (alt) => [['hilo', 'phaser'], ['yelp', 'phaser'], ['wail', 'yelp']][cfg.mode][+alt];
+
+function sync() {
+  const p = st.power, talk = p && held('ptt') && !!audio.mic;
+  const tone = isSiren() ? toneFor(st.alt) : cfg.mode === STANDBY && held('man') && !cfg.wolf ? 'wail' : null;
+  audio.send({ state: { power: p, tone: p ? tone : null, man: p && cfg.mode === PA, pa: cfg.pa, held: held('man'), horn: p && cfg.mode !== RADIO && held('horn'), mute: talk } });
+  if (audio.micGate) audio.ramp(audio.micGate.gain, talk ? 1.4 : 0, 0.01);
+  audio.radio(p && cfg.mode === RADIO && !talk);
+  render();
+}
+function setPa(i) {
+  cfg.pa = i % 4; save(); buzz(); sync();
+  if (st.power) audio.send({ beep: HAZARD_PA[cfg.pa].beep });
+}
+function setMode(i) {
+  i = Math.max(0, Math.min(5, i)); if (i === cfg.mode) return;
+  cfg.mode = i; st.alt = false; st.tap = 0; save(); audio.click(); buzz(); sync();
+}
+async function setPower(on) {
+  if (on === st.power) return;
+  if (on) {
+    try { await audio.start(); } catch (e) { flash(t('fail') + e.message); return; }
+    st.power = true; $('boot').hidden = true;
+    if (audio.pendingRadio) { const r = audio.pendingRadio; audio.pendingRadio = null; useRadio(r); }
+  } else { st.power = false; st.alt = false; releaseAll(); }
+  audio.click(); buzz(); wakeLock(on); sync();
+}
+function press(kind, src, down) {
+  const set = st.hold[kind], was = set.size > 0;
+  if (down) { if (!st.power) return flash(t('needOn')); set.add(src); } else set.delete(src);
+  const now = set.size > 0; if (now === was) return;
+  if (now) buzz();
+  if (kind === 'man' && now && isSiren()) st.alt = !st.alt;
+  if (kind === 'man' && now && (cfg.mode === STANDBY || cfg.mode === RADIO) && cfg.wolf) audio.send({ wolf: true });
+  if (kind === 'horn' && now && cfg.mode === RADIO) {
+    const n = performance.now();
+    if (st.tap && n - st.tap < DOUBLE_TAP) { st.tap = 0; setPa(cfg.pa + 1); flash(`PA ${cfg.pa + 1}/4: ${paName(cfg.pa)}`); } else st.tap = n;
+  }
+  if (kind === 'ptt' && now && !audio.mic) { set.clear(); audio.enableMic().then(() => flash(t('micReady')), () => flash(t('micFail'))); }
+  sync();
+}
+function releaseAll() { for (const k in st.hold) st.hold[k].clear(); }
+function setVolume(v) { cfg.volume = Math.round(Math.max(0, Math.min(1, v)) * 100) / 100; save(); audio.setVolume(cfg.volume); render(); }
+function buzz() { if (cfg.haptic && navigator.vibrate) try { navigator.vibrate(12); } catch { /* blocked */ } }
+let msgT; function flash(m) { st.msg = m; clearTimeout(msgT); msgT = setTimeout(() => { st.msg = ''; render(); }, 2500); render(); }
+let wl; async function wakeLock(on) { try { if (on && cfg.wake && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if (wl) { await wl.release(); wl = null; } } catch { /* denied */ } }
+function showBoot() { releaseAll(); sync(); $('bootText').textContent = t('paused'); $('boot').hidden = false; }
+
+// ---------------------------------------------------------------- drawing
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+const DOTS = [[211, 41], [194, 71], [194, 103], [210, 132], [239, 150], [274, 150]];
+ANG.forEach((a, i) => {
+  const [x, y] = DOTS[i], g = el('g', { style: 'cursor:pointer' }, $('marks'));
+  el('circle', { cx: x, cy: y, r: 4, class: 'dot' }, g);
+  el('text', i > 3 ? { x: [236, 279][i - 4], y: 170, 'text-anchor': 'middle', class: 'gt', 'font-size': 14 } : { x: x - 8, y: y + 5, 'text-anchor': 'end', class: 'gt', 'font-size': 14 }, g).textContent = LABELS[i];
+  g.addEventListener('pointerdown', () => setMode(i));
+  const b = document.createElement('button'); b.textContent = MODES[i]; b.setAttribute('role', 'radio'); b.onclick = () => setMode(i); $('modes').appendChild(b);
+});
+for (let i = 0; i < 4; i++) { const b = document.createElement('button'); b.setAttribute('role', 'radio'); b.onclick = () => setPa(i); $('pas').appendChild(b); }
+function render() {
+  const p = st.power, man = held('man'), talk = held('ptt') && audio.mic;
+  $('pwr').setAttribute('aria-pressed', p);
+  $('volRot').style.transform = `rotate(${p ? -120 + cfg.volume * 270 : -145}deg)`; $('modeRot').style.transform = `rotate(${ANG[cfg.mode]}deg)`;
+  [...$('modes').children].forEach((b, i) => { b.classList.toggle('on', i === cfg.mode); b.setAttribute('aria-checked', i === cfg.mode); });
+  [...$('pas').querySelectorAll('button')].forEach((b, i) => { b.textContent = paName(i); b.classList.toggle('on', i === cfg.pa); b.setAttribute('aria-checked', i === cfg.pa); });
+  for (const [a, k] of [['keyMan', 'man'], ['bigMan', 'man'], ['keyHorn', 'horn'], ['bigHorn', 'horn'], ['ptt', 'ptt']]) $(a).classList.toggle('down', held(k));
+  $('vol').value = cfg.volume * 100; $('volVal').textContent = Math.round(cfg.volume * 100) + '%';
+  for (const k of ['dist', 'echo']) { $(k).value = cfg[k] * 100; $(k + 'Val').textContent = Math.round(cfg[k] * 100) + '%'; } $('wolf').setAttribute('aria-pressed', cfg.wolf);
+  const manText = isSiren() ? `${t('to')} ${NAME[toneFor(!st.alt)]}` : cfg.mode === PA ? paName(cfg.pa) : cfg.wolf ? t('wolf') : cfg.mode === STANDBY ? t('manual') : '—';
+  $('hornCap').textContent = t(cfg.mode === RADIO ? 'hornRadio' : 'hornCap');
+  $('manCap').textContent = manText; $('pttCap').textContent = t(audio.mic ? 'micReady' : 'micAsk');
+  let a = t('off'), b = t('offSub');
+  if (p) {
+    a = MODES[cfg.mode]; b = t('quiet');
+    if (talk) { a = t('live'); b = t('liveSub'); } else if (held('horn') && cfg.mode !== RADIO) { a = 'HORN'; b = MODES[cfg.mode]; }
+    else if (isSiren()) { a = NAME[toneFor(st.alt)]; b = st.alt ? `MAN · ${MODES[cfg.mode]}` : t('sounds'); }
+    else if (man && cfg.mode !== RADIO) { a = 'MAN'; b = manText; } else if (cfg.mode === PA) b = t('paSub'); else if (cfg.mode === RADIO) b = audio.radioName ? '♪ ' + audio.radioName : t('noFile');
+  }
+  $('roMode').textContent = a; $('roSub').textContent = st.msg || b;
+}
+// scrolling pitch trace, last 4 seconds
+const TR = new Float32Array(400); let trAcc = 0, hzNow = 0;
+function pushTrace(q, dt) { for (const f of q) { hzNow = f; trAcc += dt; if (trAcc >= 0.01) { trAcc -= 0.01; TR.copyWithin(0, 1); TR[399] = f; } } }
+function frame() {
+  requestAnimationFrame(frame);
+  const c = $('trace'), r = devicePixelRatio || 1, w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext('2d'); g.clearRect(0, 0, w, h); g.strokeStyle = '#26282e'; g.lineWidth = r; g.beginPath();
+  for (const f of [500, 1000, 1500]) { const y = h * (1 - (f - 300) / 1800); g.moveTo(0, y); g.lineTo(w, y); } g.stroke();
+  g.strokeStyle = '#ece7d3'; g.lineWidth = 1.8 * r; g.beginPath(); let pen = false;
+  for (let i = 0; i < 400; i++) { if (!TR[i]) { pen = false; continue; } const x = i / 399 * w, y = h * (1 - (TR[i] - 300) / 1800); pen ? g.lineTo(x, y) : g.moveTo(x, y); pen = true; } g.stroke();
+  const s = st.power && hzNow && !held('horn') ? Math.round(hzNow / 10) * 10 + (cfg.lang === 'ru' ? ' Гц' : ' Hz') : ''; if ($('roHz').textContent !== s) $('roHz').textContent = s;
+}
+
+// ---------------------------------------------------------------- input
+function bindHold(id, kind) {
+  const n = $(id);
+  n.addEventListener('pointerdown', (e) => { e.preventDefault(); try { n.setPointerCapture(e.pointerId); } catch { /* gone */ } press(kind, e.pointerId, true); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) n.addEventListener(ev, (e) => press(kind, e.pointerId, false));
+  n.addEventListener('contextmenu', (e) => e.preventDefault());
+  n.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(kind, 'btn', true); } });
+  n.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') press(kind, 'btn', false); }); n.addEventListener('blur', () => press(kind, 'btn', false));
+}
+bindHold('keyMan', 'man'); bindHold('bigMan', 'man'); bindHold('keyHorn', 'horn'); bindHold('bigHorn', 'horn'); bindHold('ptt', 'ptt');
+function bindKnob(id, c, onAngle, onTap) {
+  const n = $(id); let d = null;
+  const ang = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('panel').getScreenCTM().inverse()); return Math.atan2(p.x - c.x, c.y - p.y) * 180 / Math.PI; };
+  n.addEventListener('pointerdown', (e) => { e.preventDefault(); n.setPointerCapture(e.pointerId); d = { x: e.clientX, y: e.clientY, moved: false, last: ang(e) }; });
+  n.addEventListener('pointermove', (e) => { if (!d) return; if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; d.moved = true; const a = ang(e); onAngle(a, d.last); d.last = a; });
+  n.addEventListener('pointerup', () => { if (d && !d.moved && onTap) onTap(); d = null; }); n.addEventListener('pointercancel', () => { d = null; });
+}
+bindKnob('modeKnob', MC, (a) => { if (a > 60) a -= 360; let k = 0; ANG.forEach((m, i) => { if (Math.abs(m - a) < Math.abs(ANG[k] - a)) k = i; }); setMode(k); });
+bindKnob('volKnob', VC, (a, last) => { if (Math.abs(a - last) > 160) return; if (a < -133) { if (st.power) setPower(false); } else { if (!st.power) setPower(true); setVolume((a + 120) / 270); } }, () => setPower(!st.power));
+$('pwr').onclick = () => setPower(!st.power);
+$('bootBtn').onclick = () => { if (st.power) { audio.unlock(); $('boot').hidden = true; sync(); } else setPower(true); };
+function setWolf(on) { cfg.wolf = on; save(); releaseAll(); buzz(); sync(); flash(t(on ? 'wolfOn' : 'wolfOff')); }
+$('wolf').onclick = () => setWolf(!cfg.wolf);
+for (const k of ['dist', 'echo']) $(k).oninput = (e) => { cfg[k] = e.target.value / 100; save(); audio.setFx(); render(); };
+$('vol').oninput = (e) => setVolume(e.target.value / 100);
+for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => { if (audio.ctx) audio.unlock(); }, { capture: true, passive: true });
+const HK = { KeyX: 'man', KeyC: 'horn', KeyV: 'ptt' };
+addEventListener('keydown', (e) => {
+  if ($('settings').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (HK[e.code]) { e.preventDefault(); if (!e.repeat) press(HK[e.code], 'key', true); return; }
+  const d = /^(?:Digit|Numpad|F)([1-6])$/.exec(e.code);
+  if (d) { e.preventDefault(); setMode(d[1] - 1); } else if (e.code === 'KeyP' && !e.repeat) setPower(!st.power); else if (e.code === 'KeyW' && !e.repeat) setWolf(!cfg.wolf);
+  else if (e.key === 'Escape') { releaseAll(); st.alt = false; setMode(3); sync(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setVolume(cfg.volume + 0.05); } else if (e.key === 'ArrowDown') { e.preventDefault(); setVolume(cfg.volume - 0.05); }
+});
+addEventListener('keyup', (e) => { if (HK[e.code]) press(HK[e.code], 'key', false); });
+addEventListener('blur', () => { releaseAll(); sync(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { releaseAll(); sync(); } else if (st.power) { wakeLock(true); setTimeout(() => { if (audio.ctx.state !== 'running') showBoot(); }, 500); } });
+
+// ---------------------------------------------------------------- settings
+const SEGS = [
+  ['speaker', ['horn', 'street', 'video', 'direct'], 'spNote', () => audio.setSpeaker(cfg.speaker)],
+  ['lang', ['en', 'ru'], null, () => applyText()],
+];
+function drawSegs() {
+  $('segs').replaceChildren(...SEGS.map(([key, opts, note, fn]) => {
+    const d = document.createElement('div'); d.className = 'set'; const h = document.createElement('span'); h.textContent = t(key);
+    const s = document.createElement('div'); s.className = 'seg';
+    for (const o of opts) { const b = document.createElement('button'); b.textContent = o === 'en' ? 'English' : o === 'ru' ? 'Русский' : NAME[o] || t(o); b.classList.toggle('on', cfg[key] === o); b.setAttribute('aria-pressed', cfg[key] === o); b.onclick = () => { cfg[key] = o; save(); if (fn) fn(); drawSegs(); sync(); }; s.appendChild(b); }
+    d.append(h, s); if (note) { const p = document.createElement('p'); p.textContent = t(note); d.append(p); } return d;
+  }));
+}
+function applyText() {
+  document.documentElement.lang = cfg.lang;
+  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t(n.dataset.t); });
+  $('radioInfo').textContent = audio.radioName || t('none'); $('micDbVal').textContent = '+' + cfg.micDb + ' dB'; drawSegs(); render();
+}
+$('openSet').onclick = () => { releaseAll(); sync(); $('settings').showModal(); };
+$('closeSet').onclick = () => $('settings').close();
+$('settings').onclick = (e) => { if (e.target === $('settings')) $('settings').close(); };
+$('micDb').value = cfg.micDb;
+$('micDb').oninput = (e) => { cfg.micDb = +e.target.value; save(); $('micDbVal').textContent = '+' + cfg.micDb + ' dB'; if (audio.micGain) audio.ramp(audio.micGain.gain, Math.pow(10, cfg.micDb / 20)); };
+for (const [id, k] of [['optWake', 'wake'], ['optHaptic', 'haptic'], ['optClicks', 'clicks']]) { $(id).checked = cfg[k]; $(id).onchange = (e) => { cfg[k] = e.target.checked; save(); if (k === 'wake') wakeLock(st.power); }; }
+
+// RADIO file survives a restart (IndexedDB)
+const db = (mode, fn) => new Promise((ok, no) => { const r = indexedDB.open('hazard7007', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onerror = () => no(r.error); r.onsuccess = () => { const q = fn(r.result.transaction('f', mode).objectStore('f')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }; });
+async function useRadio(r) {
+  audio.radioName = r.name;
+  if (!audio.ctx) audio.pendingRadio = r;
+  else try { const b = await audio.ctx.decodeAudioData(r.data.slice(0)); audio.radio(false); audio.radioBuf = b; } catch { audio.radioName = null; audio.radioBuf = null; $('radioInfo').textContent = t('badFile'); sync(); return; }
+  $('radioInfo').textContent = r.name; sync();
+}
+$('radioFile').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const r = { name: f.name, data: await f.arrayBuffer() }; db('readwrite', (s) => s.put(r, 'radio')).catch(() => {}); useRadio(r); };
+db('readonly', (s) => s.get('radio')).then((r) => { if (r) useRadio(r); }).catch(() => {});
+
+applyText(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
